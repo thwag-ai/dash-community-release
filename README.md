@@ -13,6 +13,10 @@ flash instructions.
 |---|---|---|
 | `Lunaris-AOSP-dash-Community-3.14-GMS-2026121308` | 2026-12-13 | flashed, running, auto-brightness verified on the device |
 
+Download: https://gofile.io/d/4V7Q3YR4 (4,045,324,348 bytes). The host reports the
+same md5 as the local file, so the upload is intact. gofile removes files that
+are not downloaded for a while — if the link is dead, ask in the chat.
+
 Checksums: [`checksums.txt`](checksums.txt) — release notes:
 [`releases/`](releases/).
 

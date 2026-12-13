@@ -1,1 +1,2 @@
 35c90c4aadf5b9b445dd307094c0b78296d896464027d3ff72fd8d5654e51e52  Lunaris-AOSP-dash-Community-3.14-GMS-2026121308.zip
+2545e0468df08331d22bf3aa35ee205f  Lunaris-AOSP-dash-Community-3.14-GMS-2026121308.zip (md5, matches the host)
