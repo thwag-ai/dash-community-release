@@ -28,13 +28,27 @@ adb devices                 # must list the device as "device"
 adb shell getprop ro.product.device   # must print dash
 ```
 
-## 2. Flash
+## 2. Get a recovery on the phone (first install only)
 
-The build ships as an A/B OTA payload, so `adb sideload` is the way in. Recovery
-lives in `vendor_boot`, not in `boot`.
+Stock recovery rejects this ROM, because the ZIP is signed with a different key.
+So the first install needs the recovery from the download folder:
 
 ```bash
-adb reboot sideload
+fastboot oem flash_check        # must answer "allowed"
+fastboot flash vendor_boot vendor_boot.img
+fastboot reboot recovery
+```
+
+Recovery lives in `vendor_boot` on this device. `fastboot flash boot` does not
+bring it.
+
+`boot.img` and `init_boot.img` are in the same folder for two reasons: restoring
+the phone, and rooting — KernelSU patches `init_boot`, not `boot`. You do not
+need them for a normal install.
+
+## 3. Flash the ROM
+
+```bash
 adb sideload Lunaris-AOSP-dash-Community-3.14-GMS-2026121308.zip
 ```
 
@@ -43,7 +57,7 @@ button once and confirm with "No" — the transfer continues to 100 %.
 
 When it finishes, reboot to system.
 
-## 3. First boot
+## 4. First boot
 
 The first boot takes several minutes. If the phone stays on the boot animation
 for more than ten minutes, do not flash again — collect the log first:
@@ -52,7 +66,7 @@ for more than ten minutes, do not flash again — collect the log first:
 adb logcat -b all -d > logcat.txt
 ```
 
-## 4. Data wipe
+## 5. Data wipe
 
 A data wipe is **not** needed for an update of this ROM. It is needed when
 coming from a different ROM, because the signing key differs:
@@ -63,7 +77,7 @@ adb reboot recovery
 # in recovery: Factory reset -> Format data
 ```
 
-## 5. Verify the flash landed
+## 6. Verify the flash landed
 
 ```bash
 adb shell getprop ro.build.version.incremental   # 1797149592 for 2026121308

@@ -1,2 +1,12 @@
 35c90c4aadf5b9b445dd307094c0b78296d896464027d3ff72fd8d5654e51e52  Lunaris-AOSP-dash-Community-3.14-GMS-2026121308.zip
 2545e0468df08331d22bf3aa35ee205f  Lunaris-AOSP-dash-Community-3.14-GMS-2026121308.zip (md5, matches the host)
+
+# boot images, taken from the payload of the ZIP above (byte-identical to what the OTA writes)
+4f766a63d02b1637a3808758614b29dd445f47e0968b65fc5afb2b4d899315e1  boot.img
+959217345e10a9018e4d29d70dd3a2db108141a9ee2f5e9533b7d4641b4d9645  init_boot.img
+bfbbea2a0c1b7ffd29c8004b484b53f3a8c8354dfc0b2b42421ce9631f4f3ff0  vendor_boot.img
+
+# md5 of the three images as reported by the host after upload
+913201344dcba8b6979dd423192954fd  boot.img
+15496b18efeaed04d69ffed978844a93  init_boot.img
+788cebae66720f82f09c592d110a6061  vendor_boot.img
