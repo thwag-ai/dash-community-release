@@ -1,0 +1,45 @@
+From e7344dc635d28eb87e332d346362f6c88c622f87 Mon Sep 17 00:00:00 2001
+From: Thomas Wagner <thwag-ai@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 15:48:38 +0000
+Subject: [PATCH 3/4] dash: ship the display config for the built-in panel
+
+The stock displayconfig entry does not match the panel we report; replace it
+with the one from the running device.
+---
+ .../displayconfig/display_id_4627039422300187648.xml   | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/proprietary/vendor/etc/displayconfig/display_id_4627039422300187648.xml b/proprietary/vendor/etc/displayconfig/display_id_4627039422300187648.xml
+index ab3acd6..bc57c66 100644
+--- a/proprietary/vendor/etc/displayconfig/display_id_4627039422300187648.xml
++++ b/proprietary/vendor/etc/displayconfig/display_id_4627039422300187648.xml
+@@ -72,21 +72,21 @@
+     <screenBrightnessRampFastIncrease>0.60</screenBrightnessRampFastIncrease>
+     <screenBrightnessRampSlowDecrease>0.10</screenBrightnessRampSlowDecrease>
+     <screenBrightnessRampSlowIncrease>0.15</screenBrightnessRampSlowIncrease>
+-    <screenBrightnessRampIncreaseMaxMillis>2000</screenBrightnessRampIncreaseMaxMillis>
+-    <screenBrightnessRampDecreaseMaxMillis>3000</screenBrightnessRampDecreaseMaxMillis>
++    <screenBrightnessRampIncreaseMaxMillis>800</screenBrightnessRampIncreaseMaxMillis>
++    <screenBrightnessRampDecreaseMaxMillis>1000</screenBrightnessRampDecreaseMaxMillis>
+     <ambientLightHorizonLong>1500</ambientLightHorizonLong>
+-    <ambientLightHorizonShort>1000</ambientLightHorizonShort>
++    <ambientLightHorizonShort>500</ambientLightHorizonShort>
+     <!-- tsl2525_als reports integer lux: require more than 1 lux of change before
+          brightening, so a reading that toggles between N and N+1 does not move the screen.
+          Percentages still come from config_ambientBrighteningThresholds. -->
+     <ambientBrightnessChangeThresholds>
+         <brighteningThresholds>
+-            <minimum>1</minimum>
++            <minimum>20</minimum>
+         </brighteningThresholds>
+     </ambientBrightnessChangeThresholds>
+     <ambientBrightnessChangeThresholdsIdle>
+         <brighteningThresholds>
+-            <minimum>1</minimum>
++            <minimum>20</minimum>
+         </brighteningThresholds>
+     </ambientBrightnessChangeThresholdsIdle>
+ </displayConfiguration>
+-- 
+2.43.0
+

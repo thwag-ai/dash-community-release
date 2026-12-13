@@ -1,0 +1,30 @@
+From 266972e93616fd14f4ee7862846ae9ab02e3cf6b Mon Sep 17 00:00:00 2001
+From: thwag-ai <thwag-ai@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 06:51:00 +0000
+Subject: [PATCH 4/4] dash: use the stock ambient light horizons
+
+1500 / 1000 ms as in the stock display config instead of 1500 / 500. The stock
+values belong to the HyperOS brightness algorithm, and the framework controller
+is now configured the same way.
+
+Signed-off-by: thwag-ai <thwag-ai@users.noreply.github.com>
+---
+ .../vendor/etc/displayconfig/display_id_4627039422300187648.xml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/proprietary/vendor/etc/displayconfig/display_id_4627039422300187648.xml b/proprietary/vendor/etc/displayconfig/display_id_4627039422300187648.xml
+index bc57c66..f51a3af 100644
+--- a/proprietary/vendor/etc/displayconfig/display_id_4627039422300187648.xml
++++ b/proprietary/vendor/etc/displayconfig/display_id_4627039422300187648.xml
+@@ -75,7 +75,7 @@
+     <screenBrightnessRampIncreaseMaxMillis>800</screenBrightnessRampIncreaseMaxMillis>
+     <screenBrightnessRampDecreaseMaxMillis>1000</screenBrightnessRampDecreaseMaxMillis>
+     <ambientLightHorizonLong>1500</ambientLightHorizonLong>
+-    <ambientLightHorizonShort>500</ambientLightHorizonShort>
++    <ambientLightHorizonShort>1000</ambientLightHorizonShort>
+     <!-- tsl2525_als reports integer lux: require more than 1 lux of change before
+          brightening, so a reading that toggles between N and N+1 does not move the screen.
+          Percentages still come from config_ambientBrighteningThresholds. -->
+-- 
+2.43.0
+
